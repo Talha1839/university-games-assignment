@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic-Tac-Toe</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+
+  <div class="container">
+    <header>
+      <h1 class="title">Tic<span>-</span>Tac<span>-</span>Toe</h1>
+      <p class="subtitle">Classic 3×3 Strategy Game</p>
+    </header>
+
+    <!-- Score Board -->
+    <div class="scoreboard">
+      <div class="score-card" id="score-x">
+        <div class="score-symbol x-symbol">✕</div>
+        <div class="score-label">Player X</div>
+        <div class="score-value" id="score-x-val">0</div>
+      </div>
+      <div class="score-card draws">
+        <div class="score-symbol draw-symbol">◈</div>
+        <div class="score-label">Draws</div>
+        <div class="score-value" id="score-draw-val">0</div>
+      </div>
+      <div class="score-card" id="score-o">
+        <div class="score-symbol o-symbol">○</div>
+        <div class="score-label">Player O</div>
+        <div class="score-value" id="score-o-val">0</div>
+      </div>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <div class="turn-indicator" id="turn-indicator">
+        <span class="turn-icon" id="turn-icon">✕</span>
+        <span id="status-text">Player X's turn</span>
+      </div>
+    </div>
+
+    <!-- Game Board -->
+    <div class="board-wrapper">
+      <div class="board" id="board">
+        <div class="cell" data-index="0"></div>
+        <div class="cell" data-index="1"></div>
+        <div class="cell" data-index="2"></div>
+        <div class="cell" data-index="3"></div>
+        <div class="cell" data-index="4"></div>
+        <div class="cell" data-index="5"></div>
+        <div class="cell" data-index="6"></div>
+        <div class="cell" data-index="7"></div>
+        <div class="cell" data-index="8"></div>
+      </div>
+      <!-- Win line overlay -->
+      <svg class="win-line-svg" id="winLineSvg" viewBox="0 0 3 3" preserveAspectRatio="none">
+        <line id="winLine" x1="0" y1="0" x2="0" y2="0"
+              stroke="var(--accent-win)" stroke-width="0.12"
+              stroke-linecap="round" opacity="0" />
+      </svg>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button class="btn btn-primary" id="btn-restart">
+        <span>↺</span> New Game
+      </button>
+      <button class="btn btn-secondary" id="btn-reset-score">
+        Reset Score
+      </button>
+    </div>
+
+    <!-- Mode Toggle -->
+    <div class="mode-toggle">
+      <label class="mode-label">
+        <input type="checkbox" id="ai-toggle" />
+        <span class="toggle-track"></span>
+        <span class="toggle-text">Play vs AI</span>
+      </label>
+    </div>
+
+    <!-- Move History -->
+    <div class="history-panel">
+      <h3 class="history-title">Move History</h3>
+      <div class="history-list" id="history-list">
+        <p class="history-empty">No moves yet.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Win Modal -->
+  <div class="modal-overlay" id="modal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-emoji" id="modal-emoji">🎉</div>
+      <h2 class="modal-title" id="modal-title">Player X Wins!</h2>
+      <p class="modal-sub" id="modal-sub">Congratulations!</p>
+      <button class="btn btn-primary modal-btn" id="modal-play-again">Play Again</button>
+    </div>
+  </div>
+
+  <script src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chess</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ── Sidebar ─────────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="logo">♛ Chess</div>
+
+    <!-- Captured pieces -->
+    <div class="captured-panel">
+      <div class="captured-row" id="cap-black">
+        <span class="cap-label">Captured by White</span>
+        <div class="cap-pieces" id="cap-black-pieces"></div>
+        <span class="cap-adv" id="cap-adv-white"></span>
+      </div>
+      <div class="captured-row" id="cap-white">
+        <span class="cap-label">Captured by Black</span>
+        <div class="cap-pieces" id="cap-white-pieces"></div>
+        <span class="cap-adv" id="cap-adv-black"></span>
+      </div>
+    </div>
+
+    <!-- Status -->
+    <div class="status-box" id="status-box">
+      <div class="status-turn" id="status-turn">
+        <span class="dot" id="turn-dot"></span>
+        <span id="turn-text">White to move</span>
+      </div>
+      <div class="status-msg" id="status-msg"></div>
+    </div>
+
+    <!-- Timers -->
+    <div class="timers">
+      <div class="timer" id="timer-white">
+        <span class="timer-label">⬜ White</span>
+        <span class="timer-val" id="tw">10:00</span>
+      </div>
+      <div class="timer" id="timer-black">
+        <span class="timer-label">⬛ Black</span>
+        <span class="timer-val" id="tb">10:00</span>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="btn-group">
+      <button class="btn btn-primary" id="btn-new">↺ New Game</button>
+      <button class="btn btn-secondary" id="btn-undo">⟵ Undo</button>
+      <button class="btn btn-secondary" id="btn-flip">⇅ Flip Board</button>
+    </div>
+
+    <!-- Move History -->
+    <div class="history-panel">
+      <div class="history-header">Move History</div>
+      <div class="history-body" id="history-body">
+        <table class="history-table" id="history-table">
+          <thead><tr><th>#</th><th>White</th><th>Black</th></tr></thead>
+          <tbody id="history-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Board Area ─────────────────────────────────────────── -->
+  <main class="board-area">
+    <div class="board-wrap" id="board-wrap">
+      <div class="rank-labels left" id="rank-labels-left"></div>
+      <div class="file-labels top" id="file-labels-top"></div>
+      <div class="board" id="board"></div>
+      <div class="rank-labels right" id="rank-labels-right"></div>
+      <div class="file-labels bottom" id="file-labels-bottom"></div>
+    </div>
+  </main>
+
+</div>
+
+<!-- ── Promotion Modal ───────────────────────────────────────── -->
+<div class="modal-overlay" id="promo-modal" aria-hidden="true">
+  <div class="modal promo-modal">
+    <h3>Pawn Promotion</h3>
+    <p>Choose a piece:</p>
+    <div class="promo-choices" id="promo-choices"></div>
+  </div>
+</div>
+
+<!-- ── Game Over Modal ─────────────────────────────────────────── -->
+<div class="modal-overlay" id="gameover-modal" aria-hidden="true">
+  <div class="modal gameover-modal">
+    <div class="go-emoji" id="go-emoji">♛</div>
+    <h2 id="go-title">Checkmate!</h2>
+    <p id="go-sub">White wins</p>
+    <button class="btn btn-primary" id="go-new">Play Again</button>
+  </div>
+</div>
+
+<script src="js/pieces.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
